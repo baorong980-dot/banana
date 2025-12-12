@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana 🍌 - Google AI 图像革命，文字即魔法</title>
+    <style>
+        :root {
+            --primary-yellow: #FFD700;
+            --secondary-yellow: #FFC107;
+            --light-yellow: #FFF9C4;
+            --dark-text: #1a1a1a;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --gray: #666666;
+            --border-gray: #e0e0e0;
+            --success-green: #4CAF50;
+            --warning-orange: #FF9800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--secondary-yellow) 50%, var(--light-yellow) 100%);
+            color: var(--dark-text);
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff20" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,133.3C960,128,1056,96,1152,90.7C1248,85,1344,107,1392,117.3L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat;
+            animation: wave 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .hero .banana-icon {
+            font-size: 6rem;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.6s both;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: var(--dark-text);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark-text);
+            border: 2px solid var(--dark-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-yellow);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features {
+            background: var(--light-gray);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary-yellow);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: var(--light-yellow);
+            color: var(--dark-text);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* How it Works */
+        .steps-container {
+            margin-top: 60px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 40px;
+            top: 80px;
+            width: 2px;
+            height: 60px;
+            background: var(--primary-yellow);
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-yellow);
+            color: var(--dark-text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-right: 40px;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .step-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        /* Comparison Table */
+        .comparison {
+            background: var(--light-gray);
+        }
+
+        .comparison-table {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 20px;
+            text-align: center;
+            border: 1px solid var(--border-gray);
+        }
+
+        .comparison-table th {
+            background: var(--primary-yellow);
+            color: var(--dark-text);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--light-gray);
+        }
+
+        .winner {
+            background: var(--light-yellow);
+            font-weight: 700;
+        }
+
+        /* Reviews */
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        .review-card.positive {
+            border-left: 5px solid var(--success-green);
+        }
+
+        .review-card.negative {
+            border-left: 5px solid var(--warning-orange);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .platform-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .platform-twitter {
+            background: #1da1f2;
+        }
+
+        .platform-reddit {
+            background: #ff4500;
+        }
+
+        .stars {
+            color: var(--primary-yellow);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, var(--light-yellow), #FFEB3B);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 60px 0;
+            border-left: 5px solid var(--warning-orange);
+        }
+
+        .warning-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--warning-orange);
+            margin-bottom: 15px;
+        }
+
+        /* Use Cases */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .case-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .case-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .case-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .case-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background: var(--light-yellow);
+            color: var(--dark-text);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Tips Section */
+        .tips {
+            background: var(--light-yellow);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .tip-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .tip-card h3 {
+            color: var(--secondary-yellow);
+            margin-bottom: 15px;
+        }
+
+        /* Pricing */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 3px solid var(--primary-yellow);
+        }
+
+        .price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-yellow);
+            margin: 20px 0;
+        }
+
+        .price-unit {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* FAQ */
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 5px 25px rgba(255, 215, 0, 0.2);
+        }
+
+        .faq-question {
+            padding: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            background: var(--white);
+        }
+
+        .faq-question:hover {
+            background: var(--light-yellow);
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+            color: var(--primary-yellow);
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 25px 25px;
+            color: var(--gray);
+            line-height: 1.7;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Final CTA */
+        .cta-final {
+            background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--secondary-yellow) 100%);
+            color: var(--dark-text);
+            text-align: center;
+        }
+
+        .cta-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+            color: var(--primary-yellow);
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-yellow);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            color: var(--primary-yellow);
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .feature-grid,
+            .review-grid,
+            .case-grid,
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .step:not(:last-child)::after {
+                display: none;
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Checkmarks */
+        .checkmark {
+            color: var(--primary-yellow);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* Loading animation for buttons */
+        .btn-loading {
+            position: relative;
+            color: transparent;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            top: 50%;
+            left: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+            border: 2px solid var(--dark-text);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spinner 0.8s linear infinite;
+        }
+
+        @keyframes spinner {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="banana-icon">🍌</div>
+            <h1>文字即魔法，想象即现实</h1>
+            <h2>Nano Banana - Google 最新 AI 图像革命</h2>
+            <p>基于 Gemini 2.5 Flash Image 技术，一句话让你的照片变身杰作</p>
+
+            <div class="cta-buttons">
+                <a href="#pricing" class="btn-primary">
+                    🚀 立即免费体验
+                </a>
+                <a href="#demo" class="btn-secondary">
+                    📺 观看演示视频
+                </a>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-number">10M+</div>
+                    <div class="stat-label">全球用户 👥</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500M+</div>
+                    <div class="stat-label">生成图片数 🖼️</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3秒</div>
+                    <div class="stat-label">平均生成速度 ⚡</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">在线时间 🌐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features">
+        <div class="container">
+            <h2 class="section-title">🌟 为什么选择 Nano Banana？</h2>
+            <p class="section-subtitle">
+                由 Google DeepMind 精心打造，将您的想象力转化为惊艳的视觉作品
+            </p>
+            <div class="feature-grid">
+                <div class="feature-card animate-fade-in">
+                    <span class="feature-icon">✍️</span>
+                    <h3>文字驱动编辑</h3>
+                    <p>描述您想要的更改，AI 自动实现。从"把背景换成日落海滩 🌅"到"让她穿上复古连衣裙 👗"，自然语言就能控制一切。</p>
+                    <span class="feature-badge">✨ 独家技术</span>
+                </div>
+                <div class="feature-card animate-fade-in">
+                    <span class="feature-icon">🔄</span>
+                    <h3>保持主体一致性</h3>
+                    <p>在多次编辑中保持人物/对象特征稳定，不会出现"变脸"问题。连续编辑仍能完美识别面部特征。</p>
+                    <span class="feature-badge">🎯 精准识别</span>
+                </div>
+                <div class="feature-card animate-fade-in">
+                    <span class="feature-icon">⚡</span>
+                    <h3>闪电般速度</h3>
+                    <p>简单编辑 2-5 秒 ⏱️，复杂生成最多 30 秒。相比传统工具效率提升 100 倍，让创意不再等待。</p>
+                    <span class="feature-badge">🚀 极速体验</span>
+                </div>
+                <div class="feature-card animate-fade-in">
+                    <span class="feature-icon">🌍</span>
+                    <h3>多图融合能力</h3>
+                    <p>将多张照片完美合成到一个场景中，自动调整光照、透视和色彩，创造无缝拼接效果。</p>
+                    <span class="feature-badge">🎨 专业级效果</span>
+                </div>
+                <div class="feature-card animate-fade-in">
+                    <span class="feature-icon">🛡️</span>
+                    <h3>负责任 AI</h3>
+                    <p>内置 SynthID 水印技术，帮助区分 AI 生成内容，符合平台规范，让创作更安心。</p>
+                    <span class="feature-badge">🏅 安全可靠</span>
+                </div>
+                <div class="feature-card animate-fade-in">
+                    <span class="feature-icon">🧠</span>
+                    <h3>智能理解能力</h3>
+                    <p>基于 Gemini 家族的强语言理解，对复杂语义的解析更准确，细节控制更出色。</p>
+                    <span class="feature-badge">🤖 AI 驱动</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">📋 如何使用？简单三步完成创作</h2>
+            <p class="section-subtitle">无需专业技能，人人都能成为创作大师</p>
+
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>访问 Gemini 🌐</h3>
+                        <p>打开 <strong>gemini.google.com</strong> 或使用手机 Gemini App 📱，登录您的 Google 账号，点击 "Create images" 🎨 按钮。</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>选择模式 ⚙️</h3>
+                        <p>🔹 <strong>标准版</strong>：快速模式 ⚡，适合日常编辑<br>
+                           🔹 <strong>Pro版</strong>：思考模式 🤔，支持更精细控制</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>输入描述 ✨</h3>
+                        <p>上传照片 📸 或用文字描述，如："生成一张在古老石桥上散步的小狗照片，油画风格 🎨"。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section comparison">
+        <div class="container">
+            <h2 class="section-title">🏆 与其他 AI 工具对比</h2>
+            <p class="section-subtitle">看看为什么 Nano Banana 是您的最佳选择</p>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>功能特性 🔍</th>
+                            <th>Nano Banana 🍌</th>
+                            <th>DALL·E/Midjourney 🎨</th>
+                            <th>ChatGPT 图像生成 💬</th>
+                            <th>Adobe Firefly 🔥</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>文本理解能力 🧠</td>
+                            <td class="winner">⭐⭐⭐⭐⭐ 极高</td>
+                            <td>⭐⭐⭐⭐ 中等-高</td>
+                            <td>⭐⭐⭐⭐⭐ 高</td>
+                            <td>⭐⭐⭐⭐ 中等-高</td>
+                        </tr>
+                        <tr>
+                            <td>图像编辑能力 ✂️</td>
+                            <td class="winner">⭐⭐⭐⭐⭐ 非常强</td>
+                            <td>⭐⭐⭐ 中等-强</td>
+                            <td>⭐⭐⭐ 中等</td>
+                            <td>⭐⭐⭐⭐ 强</td>
+                        </tr>
+                        <tr>
+                            <td>人物一致性 👤</td>
+                            <td class="winner">⭐⭐⭐⭐⭐ 优秀</td>
+                            <td>⭐⭐⭐ 中等</td>
+                            <td>⭐⭐⭐ 中等</td>
+                            <td>⭐⭐⭐⭐ 良好</td>
+                        </tr>
+                        <tr>
+                            <td>生成速度 ⚡</td>
+                            <td class="winner">⭐⭐⭐⭐⭐ 快（2-30秒）</td>
+                            <td>⭐⭐ 较慢（1-5分钟）</td>
+                            <td>⭐⭐⭐⭐ 较快（30秒）</td>
+                            <td>⭐⭐⭐ 依赖工具</td>
+                        </tr>
+                        <tr>
+                            <td>商业合规 🛡️</td>
+                            <td>✅ 有水印标识</td>
+                            <td>❌ 多数无</td>
+                            <td>❌ 无</td>
+                            <td>✅ 有</td>
+                        </tr>
+                        <tr>
+                            <td>批量处理 📦</td>
+                            <td class="winner">✅ 支持10张</td>
+                            <td>❌ 单张处理</td>
+                            <td>❌ 单张处理</td>
+                            <td>✅ 支持</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Reviews -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">💬 真实用户评价</h2>
+            <p class="section-subtitle">来自全球用户的真实声音，好评与差评我们都坦诚展示</p>
+            <div class="review-grid">
+                <div class="review-card positive">
+                    <div class="review-header">
+                        <span class="platform-badge platform-twitter">Twitter</span>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="review-text">
+                        "连续使用多日后，Nano Banana 在某些场景下表现完美，甚至比其他模型更可靠。保持一致性方面真的做得很棒！👏"
+                    </p>
+                    <div class="review-author">
+                        <span>👤</span>
+                        <div>
+                            <strong>@tech_enthusiast</strong>
+                            <br>Reddit 用户 · 科技爱好者
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card positive">
+                    <div class="review-header">
+                        <span class="platform-badge platform-reddit">Reddit</span>
+                        <div class="stars">⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="review-text">
+                        "对于简单的编辑和对象删除/替换非常方便且直观。只要改善提示词，效果会明显提升。建议让 ChatGPT 帮忙写提示词 🤖"
+                    </p>
+                    <div class="review-author">
+                        <span>👤</span>
+                        <div>
+                            <strong>@design_pro</strong>
+                            <br>设计师 · 5年经验
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card negative">
+                    <div class="review-header">
+                        <span class="platform-badge platform-twitter">Twitter</span>
+                        <div class="stars">⭐⭐⭐</div>
+                    </div>
+                    <p class="review-text">
+                        "功能表现不稳定，同样的提示有时成功有时失败。它经常只执行部分请求或根本不做预期更改。😔"
+                    </p>
+                    <div class="review-author">
+                        <span>👤</span>
+                        <div>
+                            <strong>@frustrated_user</strong>
+                            <br>普通用户 · 3个月使用经验
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card negative">
+                    <div class="review-header">
+                        <span class="platform-badge platform-reddit">Reddit</span>
+                        <div class="stars">⭐⭐</div>
+                    </div>
+                    <p class="review-text">
+                        "Six out of ten attempts turn into disaster. 需要更稳定的性能表现。Same prompts that worked before now get rejected. 😤"
+                    </p>
+                    <div class="review-author">
+                        <span>👤</span>
+                        <div>
+                            <strong>@realistic_reviewer</strong>
+                            <br>内容创作者
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card positive">
+                    <div class="review-header">
+                        <span class="platform-badge platform-twitter">Twitter</span>
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <p class="review-text">
+                        "社交媒体上的病毒式传播证明了它的易用性。普通用户也能快速生成创意图像，这很了不起！🎉"
+                    </p>
+                    <div class="review-author">
+                        <span>👤</span>
+                        <div>
+                            <strong>@social_media_manager</strong>
+                            <br>社媒运营 · 10万粉丝
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card negative">
+                    <div class="review-header">
+                        <span class="platform-badge platform-reddit">Reddit</span>
+                        <div class="stars">⭐⭐⭐</div>
+                    </div>
+                    <p class="review-text">
+                        "处理人物时限制太严格，经常被安全策略阻止。希望有更多的创作自由度。🙅‍♂️"
+                    </p>
+                    <div class="review-author">
+                        <span>👤</span>
+                        <div>
+                            <strong>@creative_artist</strong>
+                            <br>艺术家
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Warning Box -->
+            <div class="warning-box">
+                <div class="warning-title">
+                    <span style="font-size: 2rem;">⚠️</span>
+                    重要安全提示
+                </div>
+                <p>
+                    🚨 <strong>网络上存在未经官方关联的"Nano Banana"工具</strong>（如 nanobanana.ai 等域名），这些并非 Google 官方产品！<br><br>
+                    🔒 请务必通过官方渠道使用：<br>
+                    • 访问 <strong>gemini.google.com</strong><br>
+                    • 使用官方 Gemini 移动 App<br>
+                    • 官方不会要求额外付费或下载<br><br>
+                    🛡️ 保护您的隐私和数据安全，避免使用第三方假冒网站！
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">🎯 6大核心应用场景</h2>
+            <p class="section-subtitle">无论您是专业创作者还是普通用户，Nano Banana 都能满足您的需求</p>
+            <div class="case-grid">
+                <div class="case-card">
+                    <div class="case-icon">👤</div>
+                    <h3>人物肖像与风格化</h3>
+                    <p>游戏角色设计、个性化头像、社交媒体展示照、虚拟偶像制作</p>
+                    <div class="case-tags">
+                        <span class="tag">🎮 游戏</span>
+                        <span class="tag">📱 社交</span>
+                        <span class="tag">🎭 艺术</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🏞️</div>
+                    <h3>背景替换与场景编辑</h3>
+                    <p>旅行照二次创作、影视概念图、广告背景、产品场景图</p>
+                    <div class="case-tags">
+                        <span class="tag">✈️ 旅行</span>
+                        <span class="tag">🎬 影视</span>
+                        <span class="tag">📺 广告</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🎭</div>
+                    <h3>多图融合与合成</h3>
+                    <p>创意合成图、虚拟产品展示、故事漫画、梦幻场景创造</p>
+                    <div class="case-tags">
+                        <span class="tag">🎨 创意</span>
+                        <span class="tag">📚 故事</span>
+                        <span class="tag">💭 梦幻</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🖼️</div>
+                    <h3>风格迁移与艺术化</h3>
+                    <p>油画风格、水彩效果、动漫化、赛博朋克、复古风格转换</p>
+                    <div class="case-tags">
+                        <span class="tag">🎨 油画</span>
+                        <span class="tag">💧 水彩</span>
+                        <span class="tag">🌃 赛博朋克</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🛍️</div>
+                    <h3>电商产品图生成</h3>
+                    <p>白底转场景图、多角度展示、包装设计、虚拟试穿效果</p>
+                    <div class="case-tags">
+                        <span class="tag">🛒 电商</span>
+                        <span class="tag">👕 服装</span>
+                        <span class="tag">📦 产品</span>
+                    </div>
+                </div>
+                <div class="case-card">
+                    <div class="case-icon">🎮</div>
+                    <h3>创意娱乐内容</h3>
+                    <p>短视频素材、表情包制作、节日贺卡、搞笑图片编辑</p>
+                    <div class="case-tags">
+                        <span class="tag">📹 短视频</span>
+                        <span class="tag">😂 表情包</span>
+                        <span class="tag">🎉 节日</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="section tips">
+        <div class="container">
+            <h2 class="section-title">💡 专业使用技巧</h2>
+            <p class="section-subtitle">掌握这些技巧，让您的创作事半功倍</p>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>📝 具体描述是关键</h3>
+                    <p>不要只说"好看"，要具体说明："阳光明媚的巴黎街头，穿着红色连衣裙的女孩，电影感"</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🔄 分步编辑更精确</h3>
+                    <p>复杂需求分多次完成，先换背景再调整人物，效果更好</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🌍 英文提示词效果更佳</h3>
+                    <p>使用英文描述通常能获得更准确的结果</p>
+                </div>
+                <div class="tip-card">
+                    <h3>💾 保存成功案例</h3>
+                    <p>记录效果好的提示词，建立自己的模板库</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <h2 class="section-title">💰 选择适合您的方案</h2>
+            <p class="section-subtitle">从免费体验到专业创作，总有适合您的选择</p>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>🆓 免费版</h3>
+                    <div class="price">
+                        $0
+                        <span class="price-unit">/月</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="checkmark">✓</span> 每月 100 次编辑额度</li>
+                        <li><span class="checkmark">✓</span> 基础编辑功能</li>
+                        <li><span class="checkmark">✓</span> 最大 2K 分辨率</li>
+                        <li><span class="checkmark">✓</span> 包含水印</li>
+                        <li><span class="checkmark">✗</span> 批量处理</li>
+                        <li><span class="checkmark">✗</span> API 访问</li>
+                    </ul>
+                    <a href="#" class="btn-secondary" style="width: 100%; margin-top: 30px;">
+                        🚀 开始免费使用
+                    </a>
+                </div>
+                <div class="pricing-card featured">
+                    <div style="background: var(--primary-yellow); color: var(--dark-text); padding: 10px 20px; border-radius: 20px; display: inline-block; margin-bottom: 20px; font-weight: 600;">
+                        ⭐ 最受欢迎
+                    </div>
+                    <h3>💎 Pro 版</h3>
+                    <div class="price">
+                        $19.9
+                        <span class="price-unit">/月</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="checkmark">✓</span> <strong>无限编辑次数</strong></li>
+                        <li><span class="checkmark">✓</span> 所有高级功能</li>
+                        <li><span class="checkmark">✓</span> 最高 8K 分辨率</li>
+                        <li><span class="checkmark">✓</span> 无水印输出</li>
+                        <li><span class="checkmark">✓</span> 批量处理（10张）</li>
+                        <li><span class="checkmark">✓</span> 优先处理队列 ⚡</li>
+                        <li><span class="checkmark">✓</span> 独家艺术风格库</li>
+                        <li><span class="checkmark">✓</span> 每月 1000 次 API 调用</li>
+                    </ul>
+                    <a href="#" class="btn-primary" style="width: 100%; margin-top: 30px;">
+                        🔥 立即升级 Pro
+                    </a>
+                </div>
+                <div class="pricing-card">
+                    <h3>🏢 企业版</h3>
+                    <div class="price">
+                        定制
+                        <span class="price-unit">价格</span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><span class="checkmark">✓</span> Pro 版所有功能</li>
+                        <li><span class="checkmark">✓</span> API 每月 10,000+ 次调用</li>
+                        <li><span class="checkmark">✓</span> 专属客服支持 24/7</li>
+                        <li><span class="checkmark">✓</span> 数据隔离存储 🔒</li>
+                        <li><span class="checkmark">✓</span> 定制化培训 👨‍🏫</li>
+                        <li><span class="checkmark">✓</span> SLA 服务保障 📄</li>
+                        <li><span class="checkmark">✓</span> 团队协作功能 👥</li>
+                        <li><span class="checkmark">✓</span> 白标解决方案 🏷️</li>
+                    </ul>
+                    <a href="#" class="btn-secondary" style="width: 100%; margin-top: 30px;">
+                        💼 联系销售团队
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title">❓ 常见问题解答</h2>
+            <p class="section-subtitle">我们整理了用户最关心的问题，帮您快速了解</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>🍌 Nano Banana 是什么？与其他 AI 工具有什么区别？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nano Banana 是 Google DeepMind 开发的 AI 图像模型（正式名称：Gemini 2.5 Flash Image），专注于图像编辑而非单纯生成。它的最大优势是能够在多次编辑中保持人物一致性，支持自然语言驱动的精确编辑，并且生成速度极快（几秒内完成）。</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>💡 如何获得最佳的编辑效果？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>1. 使用具体描述</strong>：提供详细的场景、光线、色彩说明<br>
+                           <strong>2. 分步编辑</strong>：复杂需求分多次完成<br>
+                           <strong>3. 使用英文提示</strong>：效果通常更准确<br>
+                           <strong>4. 保留关键描述</strong>：在连续编辑中重复重要细节<br>
+                           <strong>5. 使用相同会话</strong>：保持编辑连续性<br>
+                           <strong>6. 避免堆砌要求</strong>：一个提示专注于一个主要需求</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>💼 生成的图片可以商用吗？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>是的！用户拥有生成图片的 100% 使用权，包括商业用途。可用于广告、产品、营销等。</p>
+                        <ul style="margin-top: 15px; padding-left: 20px;">
+                            <li>✅ 免费版：包含水印，但仍可商用</li>
+                            <li>✅ Pro版：无水印，适合专业用途</li>
+                            <li>❌ 限制：不能直接转售生成图片</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>⚠️ 为什么有时候编辑会失败？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>常见原因及解决方法：</p>
+                        <ol style="padding-left: 20px; line-height: 1.8;">
+                            <li><strong>提示词问题</strong>：不够明确或过于复杂 → 简化并具体化</li>
+                            <li><strong>安全策略</strong>：人物编辑可能被限制 → 避免敏感内容</li>
+                            <li><strong>图片质量</strong>：分辨率过低或格式不支持 → 使用高质量图片</li>
+                            <li><strong>网络问题</strong>：连接不稳定 → 检查网络后重试</li>
+                            <li><strong>服务繁忙</strong>：高峰期可能响应慢 → 稍后重试</li>
+                        </ol>
+                        <p style="margin-top: 15px;">💡 建议：开启新会话重试往往能解决问题</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>🔒 如何避免使用到假冒的 Nano Banana 网站？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>官方渠道清单：</strong></p>
+                        <ul style="margin-top: 15px; padding-left: 20px; line-height: 1.8;">
+                            <li>✅ <strong>gemini.google.com</strong> - 唯一官方网站</li>
+                            <li>✅ <strong>Google Gemini 移动 App</strong> - 官方移动应用</li>
+                            <li>✅ <strong>Google AI Studio</strong> - 开发者平台</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>⚠️ 警惕这些危险信号：</strong></p>
+                        <ul style="padding-left: 20px; line-height: 1.8;">
+                            <li>❌ 要求额外付费下载</li>
+                            <li>❌ 非 Google 域名（如 nanobanana.ai）</li>
+                            <li>❌ 承诺"免费无限使用"</li>
+                            <li>❌ 要求提供过多个人信息</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>📊 支持哪些图片格式和分辨率？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>支持的格式：</strong></p>
+                        <ul style="padding-left: 20px;">
+                            <li>📥 <strong>输入格式</strong>：JPG, PNG, WEBP, HEIC</li>
+                            <li>📤 <strong>输出格式</strong>：PNG（支持透明背景）、JPG</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>分辨率限制：</strong></p>
+                        <ul style="padding-left: 20px;">
+                            <li>🆓 <strong>免费版</strong>：最高 2K (2048x2048)</li>
+                            <li>💎 <strong>Pro版</strong>：最高 8K (8192x8192)</li>
+                        </ul>
+                        <p style="margin-top: 15px;"><strong>文件大小：</strong> 单张最大 20MB</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>🚫 有哪些内容限制？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>为了维护安全的环境，以下内容受限：</p>
+                        <ul style="padding-left: 20px; line-height: 1.8;">
+                            <li>🚫 名人肖像（未经授权）</li>
+                            <li>🚫 受版权保护的角色</li>
+                            <li>🚫 暴力、仇恨内容</li>
+                            <li>🚫 成人内容</li>
+                            <li>🚫 虚假信息（如医疗建议）</li>
+                            <li>🚫 非法活动相关</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>⏱️ Pro版的"优先处理"有多快？</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Pro用户享有专属优势：</p>
+                        <ul style="padding-left: 20px; line-height: 1.8;">
+                            <li>⚡ <strong>队列优先</strong>：跳过免费用户排队</li>
+                            <li>⚡ <strong>速度提升</strong>：比免费版快 3-5 倍</li>
+                            <li>⚡ <strong>并发处理</strong>：可同时处理多个任务</li>
+                            <li>⚡ <strong>高峰保障</strong>：繁忙时段仍有快速响应</li>
+                        </ul>
+                        <p style="margin-top: 15px;">💡 实际体验：简单编辑通常在 1-2 秒内完成</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section cta-final">
+        <div class="container">
+            <h2 style="font-size: 2.8rem; margin-bottom: 20px;">
+                🎉 准备好释放您的创造力了吗？
+            </h2>
+            <p style="font-size: 1.3rem; margin-bottom: 40px;">
+                加入 1000 万用户的行列，体验下一代 AI 图像编辑技术
+            </p>
+            <div class="cta-buttons" style="justify-content: center;">
+                <a href="https://gemini.google.com" class="btn-primary" target="_blank">
+                    🚀 立即免费开始
+                </a>
+                <a href="#pricing" class="btn-secondary" style="background: rgba(255, 255, 255, 0.95); color: var(--dark-text);">
+                    💎 查看定价方案
+                </a>
+            </div>
+            <div class="cta-badges">
+                <div class="badge">💳 无需信用卡</div>
+                <div class="badge">🔄 随时取消</div>
+                <div class="badge">💰 30天退款保证</div>
+                <div class="badge">🎯 新手友好</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>🍌 Nano Banana</h3>
+                    <p>Google DeepMind 旗下产品</p>
+                    <p>基于 Gemini 2.5 Flash Image 技术</p>
+                    <div class="social-icons">
+                        <a href="#">📧</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📱</a>
+                        <a href="#">💼</a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>🛍️ 产品</h4>
+                    <ul>
+                        <li><a href="#">✨ 功能介绍</a></li>
+                        <li><a href="#">💰 定价方案</a></li>
+                        <li><a href="#">📋 使用案例</a></li>
+                        <li><a href="#">📝 更新日志</a></li>
+                        <li><a href="#">🏆 成功案例</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>💁‍♂️ 支持</h4>
+                    <ul>
+                        <li><a href="#">📚 帮助中心</a></li>
+                        <li><a href="#">📞 联系我们</a></li>
+                        <li><a href="#">📖 API 文档</a></li>
+                        <li><a href="#">💬 社区论坛</a></li>
+                        <li><a href="#">🎓 教程中心</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>⚖️ 法律</h4>
+                    <ul>
+                        <li><a href="#">🔒 隐私政策</a></li>
+                        <li><a href="#">📋 使用条款</a></li>
+                        <li><a href="#">🍪 Cookie 政策</a></li>
+                        <li><a href="#">©️ 版权声明</a></li>
+                        <li><a href="#">🌐 国际站点</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Google LLC. All rights reserved.</p>
+                <p style="margin-top: 10px;">
+                    🍌 Nano Banana 是 Google Gemini 的产品代号 |
+                    Made with ❤️ by Google DeepMind
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const isActive = faqItem.classList.contains('active');
+
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease both';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .review-card, .case-card, .pricing-card, .tip-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add click tracking for buttons
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // Add loading state
+                if (!this.classList.contains('no-loading')) {
+                    this.classList.add('btn-loading');
+                    setTimeout(() => {
+                        this.classList.remove('btn-loading');
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
